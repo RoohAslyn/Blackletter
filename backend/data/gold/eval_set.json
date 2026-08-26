@@ -1,0 +1,282 @@
+{
+  "dataset_id": "blackletter-contracts-v1",
+  "domain": "legal_contracts",
+  "description": "Hand-labeled contract QA. relevant_chunk_ids must match {doc}::{anchor} from corpus markdown. Labels were written against the source text, not against a model.",
+  "labeling_notes": [
+    "A chunk is relevant iff a correct answer requires that clause (or an equally specific competing clause that must be distinguished).",
+    "Amendment questions include both the original clause and the replacement when the question asks what currently applies.",
+    "Negative questions have an empty relevant set only when the fact is truly absent; if a clause explicitly denies the term, that clause is relevant."
+  ],
+  "items": [
+    {
+      "id": "q01",
+      "question": "What is the aggregate liability cap in the original ACME Cloud MSA (before any amendment)?",
+      "gold_answer": "Each party's aggregate liability is capped at the fees paid by Customer to Provider in the twelve (12) months preceding the first event giving rise to liability, except for Excluded Claims.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::8.1"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q02",
+      "question": "After Amendment No. 1, what liability cap applies to ACME–Contoso claims accruing on or after the amendment date?",
+      "gold_answer": "For claims accruing on or after 3 March 2024, the cap is fees paid in the twenty-four (24) months preceding the first event giving rise to liability. Claims accruing before the amendment date remain subject to the original twelve-month cap.",
+      "relevant_chunk_ids": ["acme_cloud_msa_amendment_1::replace-8.1"],
+      "relevant_doc_ids": ["acme_cloud_msa_amendment_1"],
+      "category": "amendment",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q03",
+      "question": "Does Amendment No. 1 change ACME's consequential damages waiver or the Security Incident super-cap?",
+      "gold_answer": "No. Section 8.2 (consequential damages waiver), Section 8.3 (Excluded Claims), and Section 8.4 (US$250,000 Security Incident super-cap) remain unchanged.",
+      "relevant_chunk_ids": ["acme_cloud_msa_amendment_1::no-other", "acme_cloud_msa_2023::8.4"],
+      "relevant_doc_ids": ["acme_cloud_msa_amendment_1", "acme_cloud_msa_2023"],
+      "category": "amendment",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q04",
+      "question": "How much notice must Contoso give to terminate the ACME Cloud MSA for convenience after Amendment No. 1? How much notice must ACME give?",
+      "gold_answer": "After the amendment, Customer (Contoso) must give sixty (60) days' prior written notice. Provider (ACME) still gives thirty (30) days. Prepaid unused subscription fees remain non-refundable if Customer terminates for convenience.",
+      "relevant_chunk_ids": ["acme_cloud_msa_amendment_1::conv-notice", "acme_cloud_msa_2023::4.2"],
+      "relevant_doc_ids": ["acme_cloud_msa_amendment_1", "acme_cloud_msa_2023"],
+      "category": "amendment",
+      "difficulty": "hard"
+    },
+    {
+      "id": "q05",
+      "question": "What Monthly Uptime Percentage is ACME committed to in Exhibit A, and what credit applies if uptime is below 99.9% but at least 99.0%?",
+      "gold_answer": "ACME commits to 99.9% Monthly Uptime Percentage. If uptime is below 99.9% but at least 99.0%, the credit is 10% of that month's subscription fees.",
+      "relevant_chunk_ids": ["acme_sla_exhibit::uptime", "acme_sla_exhibit::credits"],
+      "relevant_doc_ids": ["acme_sla_exhibit"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q06",
+      "question": "If ACME's Monthly Uptime Percentage falls below 99.0% in a calendar month, what additional credit does Amendment No. 1 give Contoso beyond Exhibit A?",
+      "gold_answer": "An additional service credit equal to 15% of that month's subscription fees, on top of Exhibit A credits. If uptime is below 95.0% in any two consecutive months, Customer may terminate for cause without a cure period and receive a pro-rata refund of prepaid unused fees.",
+      "relevant_chunk_ids": ["acme_cloud_msa_amendment_1::sla-credits", "acme_sla_exhibit::credits"],
+      "relevant_doc_ids": ["acme_cloud_msa_amendment_1", "acme_sla_exhibit"],
+      "category": "amendment",
+      "difficulty": "hard"
+    },
+    {
+      "id": "q07",
+      "question": "Does the Northwind mutual NDA include a residuals clause?",
+      "gold_answer": "Yes. The Receiving Party may use Residuals (information in non-tangible form retained in unaided memory) for any purpose, except it does not cover trade secrets of which the Receiving Party has actual knowledge, and it grants no patent or copyright license.",
+      "relevant_chunk_ids": ["northwind_mutual_nda::residuals"],
+      "relevant_doc_ids": ["northwind_mutual_nda"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q08",
+      "question": "Does the Globex mutual NDA allow use of confidential information retained in unaided memory?",
+      "gold_answer": "No. Globex expressly has no residuals clause. The Receiving Party may not use Confidential Information retained in unaided memory, and independent development requires contemporaneous written records showing no use of Confidential Information.",
+      "relevant_chunk_ids": ["globex_mutual_nda::no-residuals"],
+      "relevant_doc_ids": ["globex_mutual_nda"],
+      "category": "trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q09",
+      "question": "Compare the confidentiality survival periods in the Northwind NDA versus the Globex NDA.",
+      "gold_answer": "Northwind: confidentiality lasts three (3) years after disclosure (trade secrets last as long as they remain trade secrets). Globex: confidentiality and non-use last five (5) years after the last disclosure (personal data and trade secrets last as long as legally required or they remain trade secrets).",
+      "relevant_chunk_ids": ["northwind_mutual_nda::term", "globex_mutual_nda::term"],
+      "relevant_doc_ids": ["northwind_mutual_nda", "globex_mutual_nda"],
+      "category": "comparison",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q10",
+      "question": "What law governs the Northwind NDA and what law governs the Globex NDA?",
+      "gold_answer": "Northwind is governed by Washington law with exclusive venue in King County, Washington. Globex is governed by California law with exclusive venue in Santa Clara County, California.",
+      "relevant_chunk_ids": ["northwind_mutual_nda::govlaw", "globex_mutual_nda::govlaw"],
+      "relevant_doc_ids": ["northwind_mutual_nda", "globex_mutual_nda"],
+      "category": "comparison",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q11",
+      "question": "How quickly must ACME notify Contoso of a Security Incident under the DPA?",
+      "gold_answer": "Without undue delay and in no event later than seventy-two (72) hours after becoming aware of a Security Incident. Notification is not an admission of fault.",
+      "relevant_chunk_ids": ["vendor_dpa_acme::breach"],
+      "relevant_doc_ids": ["vendor_dpa_acme"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q12",
+      "question": "Which subprocessors are listed in the ACME DPA as of the effective date, and how much notice does ACME give before adding a new one?",
+      "gold_answer": "AWS (infrastructure, United States), Twilio (transactional email), and Datadog (monitoring). ACME provides at least fifteen (15) days' prior notice of new subprocessors. Customer may object on reasonable data-protection grounds and terminate affected Services if unresolved.",
+      "relevant_chunk_ids": ["vendor_dpa_acme::subprocessors"],
+      "relevant_doc_ids": ["vendor_dpa_acme"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q13",
+      "question": "What is Vendor's liability cap under the Hexagon Systems vendor MSA?",
+      "gold_answer": "The greater of US$100,000 or the fees paid or payable to Vendor under the applicable SOW in the six (6) months preceding the claim. Ordinary confidentiality breaches by Vendor are uncapped, unlike the ACME form.",
+      "relevant_chunk_ids": ["hexagon_vendor_msa::6.1", "hexagon_vendor_msa::6.2"],
+      "relevant_doc_ids": ["hexagon_vendor_msa"],
+      "category": "trap",
+      "difficulty": "hard"
+    },
+    {
+      "id": "q14",
+      "question": "Does the Hexagon vendor MSA include a most-favored-customer or most-favored-nation clause?",
+      "gold_answer": "No. Section 1 explicitly states the agreement does not contain a most-favored-customer or most-favored-nation clause.",
+      "relevant_chunk_ids": ["hexagon_vendor_msa::1"],
+      "relevant_doc_ids": ["hexagon_vendor_msa"],
+      "category": "negative",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q15",
+      "question": "Is there a most-favored-customer term anywhere in the corpus, and if so in which document and for how long?",
+      "gold_answer": "Yes, only in the Contoso side letter (SL-MFN-CONTOSO-2023). It applies during the first twelve months after the MSA Effective Date to similarly situated U.S. customers buying the same Enterprise SKU for 300–500 seats, and expires on the first anniversary. It does not apply to Hexagon or oil-and-gas operators.",
+      "relevant_chunk_ids": ["side_letter_mfn::mfn"],
+      "relevant_doc_ids": ["side_letter_mfn"],
+      "category": "needle",
+      "difficulty": "hard"
+    },
+    {
+      "id": "q16",
+      "question": "What are the payment terms for professional services invoices under SOW-CONTOSO-2024-Q3, and do they change subscription invoices?",
+      "gold_answer": "SOW invoices are due net forty-five (45) days, notwithstanding the MSA's net-30 professional services terms. This does not amend payment terms for subscription invoices.",
+      "relevant_chunk_ids": ["enterprise_sow_q3::payment", "acme_cloud_msa_2023::3.1"],
+      "relevant_doc_ids": ["enterprise_sow_q3", "acme_cloud_msa_2023"],
+      "category": "amendment",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q17",
+      "question": "What is the total professional services fee in the Contoso Q3 SOW and how is it split across milestones?",
+      "gold_answer": "US$210,000 total: M1 $42,000 (kickoff/architecture), M2 $84,000 (SSO live and 50% migration), M3 $84,000 (migration complete and workshops). Subscription fees for 400 seats ($18,000/month) are separate.",
+      "relevant_chunk_ids": ["enterprise_sow_q3::fees"],
+      "relevant_doc_ids": ["enterprise_sow_q3"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q18",
+      "question": "What governing law applies to the ACME Cloud MSA?",
+      "gold_answer": "Delaware law, excluding conflict-of-law rules, with exclusive jurisdiction in state and federal courts in Wilmington, Delaware. Each party waives jury trial.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::11"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q19",
+      "question": "What governing law applies to the Hexagon vendor MSA?",
+      "gold_answer": "Texas law, without regard to conflicts principles, with exclusive venue in Harris County, Texas.",
+      "relevant_chunk_ids": ["hexagon_vendor_msa::govlaw"],
+      "relevant_doc_ids": ["hexagon_vendor_msa"],
+      "category": "trap",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q20",
+      "question": "Under the original ACME MSA, are ordinary-negligence confidentiality breaches excluded from the liability cap?",
+      "gold_answer": "No. Only confidentiality breaches involving willful or grossly negligent disclosure are Excluded Claims. Ordinary negligence resulting in a confidentiality breach remains subject to the Section 8.1 cap.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::8.3"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "hard"
+    },
+    {
+      "id": "q21",
+      "question": "How long after ACME Cloud MSA termination is Customer Data available for export, and when is it deleted from active systems?",
+      "gold_answer": "Customer Data is available for export for thirty (30) days after termination. Provider then deletes it from active systems within ninety (90) days, except backup copies on the ordinary cycle not to exceed an additional ninety (90) days.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::4.4"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q22",
+      "question": "Can ACME assign the Cloud MSA without Contoso's consent in a merger?",
+      "gold_answer": "Yes, either party may assign to an affiliate or in a merger, acquisition, or sale of all or substantially all assets, provided the assignee is not a direct competitor of the non-assigning party. Other assignments need prior written consent.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::12.1"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q23",
+      "question": "Can Blue Harbor assign the Globex NDA to an acquirer without Globex's consent?",
+      "gold_answer": "No. Globex requires prior written consent for assignment in all cases, including to affiliates and acquirers. A change of control of Counterparty is deemed an assignment.",
+      "relevant_chunk_ids": ["globex_mutual_nda::9"],
+      "relevant_doc_ids": ["globex_mutual_nda"],
+      "category": "trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q24",
+      "question": "What insurance limits must ACME maintain under the Cloud MSA?",
+      "gold_answer": "CGL of at least $1,000,000 per occurrence; technology E&O / cyber of at least $2,000,000 per claim; and workers' compensation as required by law.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::10"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q25",
+      "question": "What cyber / E&O insurance must Blue Harbor maintain under the Hexagon vendor MSA?",
+      "gold_answer": "At least $5,000,000 per claim, plus CGL of $2,000,000 per occurrence, and Hexagon Systems LP named as additional insured on CGL for work on Hexagon sites.",
+      "relevant_chunk_ids": ["hexagon_vendor_msa::7"],
+      "relevant_doc_ids": ["hexagon_vendor_msa"],
+      "category": "trap",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q26",
+      "question": "If Priya Raman is terminated without Cause and signs a release, what severance does Blue Harbor owe?",
+      "gold_answer": "Six (6) months of base salary as salary continuation and up to three (3) months of COBRA premium reimbursement. No severance for Cause or resignation without Good Reason.",
+      "relevant_chunk_ids": ["blue_harbor_employment::severance"],
+      "relevant_doc_ids": ["blue_harbor_employment"],
+      "category": "factual",
+      "difficulty": "easy"
+    },
+    {
+      "id": "q27",
+      "question": "Is Priya Raman subject to a non-compete, and how long is the customer/employee non-solicit?",
+      "gold_answer": "There is no non-compete. The non-solicit lasts during employment and for twelve (12) months after termination: no soliciting/hiring employees or exclusive contractors with material contact, and no soliciting customers with material contact in the last twelve months of employment for competing analytics products. New York law.",
+      "relevant_chunk_ids": ["blue_harbor_employment::nonsolicit"],
+      "relevant_doc_ids": ["blue_harbor_employment"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q28",
+      "question": "What is excluded from Downtime under the ACME SLA?",
+      "gold_answer": "Unavailability caused by Customer's equipment/network/credentials; Force Majeure; suspension for non-payment or material breach; AUP violations; third-party services not controlled by Provider (including Customer's IdP); and preview/beta features. Scheduled Maintenance also does not count as Downtime.",
+      "relevant_chunk_ids": ["acme_sla_exhibit::exclusions", "acme_sla_exhibit::maintenance"],
+      "relevant_doc_ids": ["acme_sla_exhibit"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q29",
+      "question": "What is Provider's Security Incident super-cap in the original ACME MSA?",
+      "gold_answer": "Provider's aggregate liability from a Security Incident caused by Provider's negligence shall not exceed the greater of the Section 8.1 cap or US$250,000. It is not an Excluded Claim and does not uncap liability.",
+      "relevant_chunk_ids": ["acme_cloud_msa_2023::8.4"],
+      "relevant_doc_ids": ["acme_cloud_msa_2023"],
+      "category": "factual",
+      "difficulty": "medium"
+    },
+    {
+      "id": "q30",
+      "question": "Does the Contoso Q3 SOW change ACME's Delaware governing law or the DPA?",
+      "gold_answer": "No. The SOW states that liability, DPA, and governing law remain as in the Agreement as amended. Only fees, schedule, and quantity for that project are controlled by the SOW.",
+      "relevant_chunk_ids": ["enterprise_sow_q3::title"],
+      "relevant_doc_ids": ["enterprise_sow_q3"],
+      "category": "negative",
+      "difficulty": "medium"
+    }
+  ]
+}
